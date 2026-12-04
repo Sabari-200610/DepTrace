@@ -1,0 +1,43 @@
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.severity-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.severity-critical {
+  color: var(--sev-critical-text);
+  background-color: var(--sev-critical-bg);
+  border-color: var(--sev-critical-border);
+}
+
+.severity-high {
+  color: var(--sev-high-text);
+  background-color: var(--sev-high-bg);
+  border-color: var(--sev-high-border);
+}
+
+.severity-medium {
+  color: var(--sev-medium-text);
+  background-color: var(--sev-medium-bg);
+  border-color: var(--sev-medium-border);
+}
+
+.severity-low {
+  color: var(--sev-low-text);
+  background-color: var(--sev-low-bg);
+  border-color: var(--sev-low-border);
+}

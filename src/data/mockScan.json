@@ -1,0 +1,110 @@
+{
+  "projectName": "orders-service",
+  "totalDependencies": 48,
+  "findings": [
+    {
+      "id": "finding-1",
+      "library": "org.apache.logging.log4j:log4j-core",
+      "version": "2.14.1",
+      "type": "Transitive",
+      "severity": "Critical",
+      "vulnId": "CVE-2021-44228",
+      "description": "Improper validation in JNDI lookup handling can allow remote code execution when untrusted input is passed to message logging.",
+      "path": [
+        "Your App (com.example:orders-service:1.4.0)",
+        "org.springframework.boot:spring-boot-starter-log4j2:2.5.4",
+        "org.apache.logging.log4j:log4j-core:2.14.1"
+      ],
+      "fixedVersion": "2.17.1"
+    },
+    {
+      "id": "finding-2",
+      "library": "org.springframework:spring-webmvc",
+      "version": "5.3.17",
+      "type": "Direct",
+      "severity": "Critical",
+      "vulnId": "CVE-2022-22965",
+      "description": "Data binding on JDK 9+ may expose ClassLoader properties through crafted request parameters in certain servlet container deployments.",
+      "path": [
+        "Your App (com.example:orders-service:1.4.0)",
+        "org.springframework:spring-webmvc:5.3.17"
+      ],
+      "fixedVersion": "5.3.18"
+    },
+    {
+      "id": "finding-3",
+      "library": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.13.2.2",
+      "type": "Transitive",
+      "severity": "High",
+      "vulnId": "CVE-2022-42003",
+      "description": "Deeply nested JSON wrapper arrays can cause excessive memory or stack consumption during deserialization when single-value array unwrapping is enabled.",
+      "path": [
+        "Your App (com.example:orders-service:1.4.0)",
+        "org.springframework.boot:spring-boot-starter-web:2.6.6",
+        "org.springframework.boot:spring-boot-starter-json:2.6.6",
+        "com.fasterxml.jackson.core:jackson-databind:2.13.2.2"
+      ],
+      "fixedVersion": "2.13.4.2"
+    },
+    {
+      "id": "finding-4",
+      "library": "org.yaml:snakeyaml",
+      "version": "1.30",
+      "type": "Transitive",
+      "severity": "High",
+      "vulnId": "CVE-2022-1471",
+      "description": "Default Constructor deserialization without type constraints allows arbitrary class instantiation when parsing untrusted YAML documents.",
+      "path": [
+        "Your App (com.example:orders-service:1.4.0)",
+        "org.springframework.boot:spring-boot-starter-web:2.6.6",
+        "org.springframework.boot:spring-boot-starter:2.6.6",
+        "org.yaml:snakeyaml:1.30"
+      ],
+      "fixedVersion": "2.0"
+    },
+    {
+      "id": "finding-5",
+      "library": "org.apache.commons:commons-text",
+      "version": "1.9",
+      "type": "Transitive",
+      "severity": "High",
+      "vulnId": "CVE-2022-42889",
+      "description": "Default StringSubstitutor interpolators evaluate script, DNS, and URL lookups if untrusted text is passed for variable interpolation.",
+      "path": [
+        "Your App (com.example:orders-service:1.4.0)",
+        "org.apache.commons:commons-configuration2:2.8.0",
+        "org.apache.commons:commons-text:1.9"
+      ],
+      "fixedVersion": "1.10.0"
+    },
+    {
+      "id": "finding-6",
+      "library": "com.google.guava:guava",
+      "version": "31.1-jre",
+      "type": "Direct",
+      "severity": "Medium",
+      "vulnId": "CVE-2023-2976",
+      "description": "FileBackedOutputStream creates temporary files using default directory permissions, which may allow local users on shared Unix systems to read buffered data.",
+      "path": [
+        "Your App (com.example:orders-service:1.4.0)",
+        "com.google.guava:guava:31.1-jre"
+      ],
+      "fixedVersion": "32.0.0-jre"
+    },
+    {
+      "id": "finding-7",
+      "library": "commons-io:commons-io",
+      "version": "2.11.0",
+      "type": "Direct",
+      "severity": "Low",
+      "vulnId": "CVE-2024-47554",
+      "description": "XmlStreamReader can consume excessive CPU when processing specially crafted XML streams with malformed encoding declarations.",
+      "path": [
+        "Your App (com.example:orders-service:1.4.0)",
+        "commons-io:commons-io:2.11.0"
+      ],
+      "fixedVersion": "2.14.0"
+    }
+  ]
+}

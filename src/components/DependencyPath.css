@@ -1,0 +1,71 @@
+.dependency-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dependency-step {
+  position: relative;
+  padding-left: calc(var(--depth, 0) * 24px);
+}
+
+.dependency-step:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  left: calc((var(--depth, 0) - 1) * 24px + 10px);
+  top: -12px;
+  width: 14px;
+  height: 30px;
+  border-left: 1.5px solid var(--border-strong);
+  border-bottom: 1.5px solid var(--border-strong);
+  border-bottom-left-radius: 6px;
+}
+
+.dependency-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.dependency-step.is-target .dependency-node {
+  background-color: var(--surface-muted);
+  border-color: var(--border-strong);
+  border-left: 3px solid var(--accent);
+}
+
+.dependency-role {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-subtle);
+}
+
+.dependency-step.is-target .dependency-role {
+  color: var(--accent);
+}
+
+.dependency-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .dependency-step {
+    padding-left: calc(var(--depth, 0) * 14px);
+  }
+
+  .dependency-step:not(:first-child)::before {
+    left: calc((var(--depth, 0) - 1) * 14px + 6px);
+    width: 8px;
+  }
+}
